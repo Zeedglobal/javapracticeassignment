@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guessing Game</title>
+
+<style>
+    body{
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg,#ea6699,#a24b65);
+        height:100vh;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        margin:0;
+    }
+
+    .hero{
+        background:white;
+        padding:25px;
+        border-radius:12px;
+        width:300px;
+        text-align:center;
+        box-shadow:0 10px 25px rgba(0,0,0,.15);
+    }
+
+    h2{
+        margin-bottom:15px;
+        color:#333333;
+    }
+
+    input{
+        width:100%;
+        padding:12px;
+        border:2px solid #ddd;
+        border-radius:8px;
+        font-size:16px;
+        box-sizing:border-box;
+        outline:none;
+    }
+
+    input:focus{
+        border-color:#66a4ea;
+    }
+
+    button{
+        width:100%;
+        padding:12px;
+        margin-top:12px;
+        border:none;
+        border-radius:8px;
+        background:#66eae3;
+        color:white;
+        font-size:16px;
+        cursor:pointer;
+    }
+
+    button:hover{
+        background:#5563d6;
+    }
+
+    .score{
+        font-size: 3.5em;
+            font-weight: 900;
+            color: #ff000d;
+            text-shadow: 0 0 20px #ff00ff00;
+    }
+
+
+</style>
+</head>
+<body>
+
+<div class="hero" id="luckyGuess">
+    <h2>Pick a number from 1 - 10 </h2>
+
+    <input type="number" id="guess" placeholder="Enter your guess">
+
+    <button onclick="checkGuess()">
+        Check Answer
+    </button>
+
+    <div class="score" id="scoreDisplay">0</div>
+</div>
+
+</body>
+</html>
+
+<script>
+
+
+let guessInput = document.getElementById('guess');
+let scoreDisplay = document.getElementById('scoreDisplay');
+let luckyGuess = document.getElementById('luckyGuess');
+
+let answer = Math.floor(Math.random() * 10) + 1;
+let score = 0;
+
+console.log(answer);
+
+function checkGuess() {
+
+    let userGuess = Number(guessInput.value);
+
+    if (userGuess === answer) {
+        score++;
+        scoreDisplay.textContent = score;
+        alert("Correct!");
+
+        // generate new number after correct guess
+        answer = Math.floor(Math.random() * 10) + 1;
+        console.log(answer);
+    }
+    else if (userGuess > answer) {
+        alert("Wrong! Try again");
+    }
+    // else {
+    //     alert("Wrong!");
+    // }
+}
+
+
+
+</script>
